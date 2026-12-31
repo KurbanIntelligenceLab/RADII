@@ -1,13 +1,39 @@
 # RADII
 
-**Radius-resolved benchmark for graph generative models in materials science.**
+**[How Far Can You Grow? Characterizing the Extrapolation Frontier of Graph Generative Models for Materials Science](https://doi.org/10.1145/3770855.3818872)**
 
-Where do generative models start to fail as the structures they generate grow larger? RADII makes that question measurable: ~75,000 nanoparticle structures across ten materials, with radius treated as a continuous scaling knob from in-distribution to out-of-distribution. Five state-of-the-art architectures (ADiT, CDVAE, DiffCSP, FlowMM, MatterGen) benchmarked under leakage-free splits. Well-behaved models degrade by ~13% in global positional error beyond training radii; the OOD test radii span structures 59% smaller and 24% larger than the training envelope.
+Can Polat, Erchin Serpedin, Mustafa Kurban, Hasan Kurban
 
-📄 **Paper:** *How Far Can You Grow? Characterizing the Extrapolation Frontier of Graph Generative Models for Materials Science* — KDD '26
-📦 **Dataset (Zenodo, CC-BY-4.0):** [10.5281/zenodo.20431021](https://doi.org/10.5281/zenodo.20431021)
-🤗 **Dataset (HuggingFace):** [KurbanIntelligenceLab/RADII](https://huggingface.co/datasets/KurbanIntelligenceLab/RADII)
-🔬 **Code (MIT):** [github.com/KurbanIntelligenceLab/RADII](https://github.com/KurbanIntelligenceLab/RADII)
+**32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD 2026)**
+
+[![KDD 2026](https://img.shields.io/badge/KDD-2026-00599C)](https://doi.org/10.1145/3770855.3818872)
+[![ACM paper](https://img.shields.io/badge/ACM-Paper-0085CA)](https://doi.org/10.1145/3770855.3818872)
+[![arXiv](https://img.shields.io/badge/arXiv-2602.09309-b31b1b)](https://arxiv.org/abs/2602.09309)
+[![Hugging Face dataset](https://img.shields.io/badge/Hugging_Face-Dataset-FFD21E)](https://huggingface.co/datasets/KurbanIntelligenceLab/RADII)
+[![Zenodo archive](https://img.shields.io/badge/Zenodo-Dataset-1682D4)](https://doi.org/10.5281/zenodo.20431021)
+[![MIT license](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+> [!IMPORTANT]
+> This repository contains the official implementation, dataset generation tools, and evaluation pipeline for RADII. If you use RADII in your research, please [cite the KDD 2026 paper](#citation).
+
+## Overview
+
+**How far can graph generative models extrapolate beyond the particle sizes they encounter during training?**
+
+RADII measures how the accuracy of generated nanoparticles changes with radius. It helps identify each model’s *extrapolation frontier*, the size beyond which its predictions become unreliable, and shows which structural properties degrade first.
+
+- **74,980 nanoparticle structures** across 10 materials, with 33–11,298 atoms per structure.
+- **25 radii** split into 15 for training, 6 for interpolation, and 4 for extrapolation.
+- **Five baseline models** (ADiT, CDVAE, DiffCSP, FlowMM, and MatterGen).
+- **Per-radius diagnostics** for atomic positions, bond lengths, and coordination.
+
+| Resource | Link |
+| --- | --- |
+| Published paper | [ACM Digital Library](https://doi.org/10.1145/3770855.3818872) |
+| Open-access paper | [arXiv](https://arxiv.org/abs/2602.09309) |
+| Dataset | [Hugging Face](https://huggingface.co/datasets/KurbanIntelligenceLab/RADII) |
+| Seed archive | [Zenodo](https://doi.org/10.5281/zenodo.20431021) |
+| Citation | [BibTeX](#citation) |
 
 ---
 
@@ -186,12 +212,19 @@ RADII/
 
 ## Citation
 
+If you use the RADII dataset, code, or evaluation methodology, please cite our [KDD 2026 paper](https://doi.org/10.1145/3770855.3818872).
+
 ```bibtex
-@article{polat2026far,
-  title   = {How Far Can You Grow? Characterizing the Extrapolation Frontier of Graph Generative Models for Materials Science},
-  author  = {Polat, Can and Serpedin, Erchin and Kurban, Mustafa and Kurban, Hasan},
-  journal = {arXiv preprint arXiv:2602.09309},
-  year    = {2026}
+@inproceedings{polat2026far,
+  author    = {Polat, Can and Serpedin, Erchin and Kurban, Mustafa and Kurban, Hasan},
+  title     = {{How Far Can You Grow? Characterizing the Extrapolation Frontier of Graph Generative Models for Materials Science}},
+  booktitle = {Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2},
+  series    = {KDD '26},
+  year      = {2026},
+  pages     = {11821--11832},
+  publisher = {Association for Computing Machinery},
+  doi       = {10.1145/3770855.3818872},
+  url       = {https://doi.org/10.1145/3770855.3818872}
 }
 ```
 
